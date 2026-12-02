@@ -7,17 +7,43 @@ import { useState } from "react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [honey, setHoney] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorText, setErrorText] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Messages are delivered to the team inbox through FormSubmit (formsubmit.co),
+  // since the site is a static GitHub Pages export with no server of its own.
+  const TEAM_EMAIL = "shca.robotics@scenichillsschool.org";
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honey) return; // bot filled the hidden field
     setStatus("sending");
-    // Simulate API call
-    setTimeout(() => {
+    setErrorText("");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${TEAM_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _replyto: formData.email,
+          _subject: `Happy Hawks website: message from ${formData.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error(data.message || "The message could not be sent.");
+      }
       setStatus("sent");
       setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 3000);
-    }, 1000);
+    } catch (err) {
+      setStatus("error");
+      setErrorText(err instanceof Error ? err.message : "The message could not be sent.");
+    }
   };
 
   return (
@@ -65,6 +91,16 @@ export default function Contact() {
           <div className="bg-slate-900 rounded-3xl p-8 border border-white/10">
             <h2 className="text-2xl font-bold text-white mb-6">Send a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">Name</label>
                 <input
@@ -106,15 +142,27 @@ export default function Contact() {
               
               <button
                 type="submit"
-                disabled={status === "sending" || status === "sent"}
+                disabled={status === "sending"}
                 className="w-full bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                {status === "sending" ? "Sending..." : status === "sent" ? "Message Sent!" : (
+                {status === "sending" ? "Sending..." : (
                   <>
                     Send Message <Send className="w-5 h-5" />
                   </>
                 )}
               </button>
+
+              {status === "sent" && (
+                <p role="status" className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm text-blue-200">
+                  Thanks! Your message is on its way to our team inbox. We&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  Sorry, that didn&apos;t go through{errorText ? ` (${errorText})` : ""}. Please email us directly at{" "}
+                  <a href={`mailto:${TEAM_EMAIL}`} className="underline font-medium">{TEAM_EMAIL}</a>.
+                </p>
+              )}
             </form>
           </div>
         </div>
