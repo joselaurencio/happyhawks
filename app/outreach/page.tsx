@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section";
 import { AnimatedCard } from "@/components/AnimatedCard";
 import { Globe2, Users2, BookOpen, HeartHandshake } from "lucide-react";
+import { socialStats, STATS_SOURCE } from "@/lib/socialStats";
 
 const outreachEvents = [
   {
@@ -65,23 +66,14 @@ export default function Outreach() {
             We believe that knowledge should be free. We actively publish tutorials, match breakdowns, and CAD designs on our YouTube channel and social media to help other teams grow.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
-              <div className="text-3xl font-bold text-white mb-1">1.16K+</div>
-              <div className="text-blue-200 text-sm">YouTube Subscribers</div>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
-              <div className="text-3xl font-bold text-white mb-1">95K+</div>
-              <div className="text-blue-200 text-sm">YouTube Views</div>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
-              <div className="text-3xl font-bold text-white mb-1">31.8K+</div>
-              <div className="text-blue-200 text-sm">Views on Top Video</div>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
-              <div className="text-3xl font-bold text-white mb-1">112K+</div>
-              <div className="text-blue-200 text-sm">Instagram Reach</div>
-            </div>
+            {socialStats.map((stat) => (
+              <div key={stat.key} className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
+                <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-blue-200 text-sm">{stat.label}</div>
+              </div>
+            ))}
           </div>
+          <p className="text-[11px] leading-snug text-blue-200/70 max-w-3xl mx-auto mt-6">{STATS_SOURCE}</p>
         </div>
       </Section>
     </>

@@ -4,10 +4,10 @@ import { Trophy, TrendingUp, Medal, Star, Award, Target, Clock } from "lucide-re
 import LiveTeamWidget from "@/components/LiveTeamWidget";
 
 const timeline = [
-  { event: "Rookie Season (CENTERSTAGE)", date: "April 2024", desc: "Competed in our first Adventist Robotics FTC Championship at Forest Lake Academy. Placed Rank 11.", status: "completed" },
-  { event: "Into The Deep Season", date: "April 2025", desc: "Returned to the Adventist Robotics League Championship. Improved performance significantly, finishing Rank 8 with a 32.5 OPR.", status: "completed" },
-  { event: "DECODE Season", date: "April 2026", desc: "Our strongest season yet — 81.25 OPR, Rank 2 at the Adventist Robotics Championship, and the Inspire Award.", status: "completed" },
-  { event: "BIOBUZZ Season (2026-2027)", date: "Kickoff · September 2026", desc: "Waiting on the new challenge release. Designing mechanisms, training drivers, and refining autonomous routines.", status: "upcoming" },
+  { event: "Rookie Season (CENTERSTAGE)", date: "April 2024", desc: "Competed in our first Adventist Robotics FTC Championship at Forest Lake Academy. Placed Rank 11 and won 2nd place for both the Think and Control Awards.", status: "completed" },
+  { event: "Into The Deep Season", date: "April 2025", desc: "Returned to the Adventist Robotics League Championship. Improved performance significantly, finishing Rank 8 and winning our first Inspire Award.", status: "completed" },
+  { event: "DECODE Season", date: "April 2026", desc: "Our strongest season yet — 81.25 OPR, Rank 2 at the Adventist Robotics Championship, Finalist Alliance, the FIRST Leadership Award, and our second straight Inspire Award.", status: "completed" },
+  { event: "BIOBUZZ Season (2026-2027)", date: "Championship · April 10–11, 2027", desc: "Season underway. Building and tuning our BIOBUZZ robot, training drivers, and refining autonomous routines for the Adventist Robotics Championship at Forest Lake Academy.", status: "upcoming" },
 ];
 
 export default function Performance() {
@@ -33,8 +33,8 @@ export default function Performance() {
         <LiveTeamWidget />
       </div>
 
-      {/* CURRENT SEASON: DECODE */}
-      <Section title="Decode Season (2025)" subtitle="Our strongest performance yet at the Adventist Robotics Championship">
+      {/* LAST SEASON: DECODE */}
+      <Section title="DECODE Season (2025–26)" subtitle="Our strongest performance yet at the Adventist Robotics Championship">
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <AnimatedCard delay={0} className="bg-gradient-to-br from-[#052680]/40 to-slate-900 border-[#E2EDFA]/20">
             <div className="flex items-center gap-4 mb-4">
@@ -83,8 +83,8 @@ export default function Performance() {
               <li className="flex items-start gap-3">
                 <Award className="w-5 h-5 text-[#E2EDFA] shrink-0 mt-1" />
                 <div>
-                  <div className="font-bold text-white">Inspire Award Winner</div>
-                  <div className="text-sm text-slate-400">Recognizing excellence across all aspects of FIRST Tech Challenge.</div>
+                  <div className="font-bold text-white">Inspire Award Winner (Back-to-Back)</div>
+                  <div className="text-sm text-slate-400">FTC&apos;s top award, recognizing excellence across all aspects of FIRST Tech Challenge. Our second Inspire Award in a row.</div>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -97,8 +97,8 @@ export default function Performance() {
               <li className="flex items-start gap-3">
                 <Award className="w-5 h-5 text-[#E2EDFA] shrink-0 mt-1" />
                 <div>
-                  <div className="font-bold text-white">FIRST Leadership Award Semifinalist</div>
-                  <div className="text-sm text-slate-400">Awarded to Jose Laurencio Soriano for exceptional team leadership.</div>
+                  <div className="font-bold text-white">FIRST Leadership Award</div>
+                  <div className="text-sm text-slate-400">Won by team captain Jose Laurencio Soriano for exceptional team leadership. <span className="text-xs text-slate-500">(FIRST lists league-level winners as Semi-Finalists.)</span></div>
                 </div>
               </li>
             </ul>

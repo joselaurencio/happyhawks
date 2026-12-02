@@ -2,6 +2,7 @@ import { Section } from "@/components/Section";
 import { AnimatedCard } from "@/components/AnimatedCard";
 import { Download, Star } from "lucide-react";
 import Link from "next/link";
+import { BASE_PATH } from "@/lib/constants";
 
 const sponsorTiers = [
   {
@@ -59,20 +60,25 @@ export default function Sponsors() {
       <div className="pt-32 pb-16 bg-slate-950 border-b border-white/5">
         <div className="container mx-auto px-6 md:px-12 text-center max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">Our Sponsors</h1>
-          <p className="text-xl text-slate-400">We couldn't do it without the generous support of our community and corporate partners.</p>
+          <p className="text-xl text-slate-400">We couldn&apos;t do it without the generous support of our community and corporate partners.</p>
         </div>
       </div>
 
       <Section title="Current Sponsors">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
-            { name: "MMP Engineering", tier: "Silver", link: "https://mmp-e.com/" },
-            { name: "Premium Overhead Doors", tier: "Silver" },
+            { name: "Offset Robotics", logo: "sponsor-offset.png", link: "https://offsetrobotics.com/", dark: true },
+            { name: "Premium Overhead Door, Inc.", logo: "sponsor-premium.png" },
+            { name: "Scenic Hills SDA Church", logo: "sponsor-church.png" },
+            { name: "MMP Engineering", logo: "sponsor-mmp.png", link: "https://mmp-e.com/" },
           ].map((sponsor) => {
             const Card = (
-              <div className="bg-slate-900 rounded-2xl p-8 flex flex-col items-center justify-center border border-white/5 hover:border-[#E2EDFA]/30 transition-all gap-3">
-                <div className="text-lg font-bold text-white text-center">{sponsor.name}</div>
-                <div className="text-sm text-[#E2EDFA] font-medium px-3 py-1 rounded-full bg-[#052680]/30 border border-[#E2EDFA]/20">{sponsor.tier} Hawk</div>
+              <div className="flex flex-col items-center gap-3 w-full">
+                <div className={`w-full h-36 rounded-2xl flex items-center justify-center p-5 border transition-all ${sponsor.dark ? "bg-slate-900 border-white/10 hover:border-[#E2EDFA]/30" : "bg-white border-white/10 hover:border-[#E2EDFA]/60"}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${BASE_PATH}/sponsors/${sponsor.logo}`} alt={sponsor.name} className="max-h-full max-w-full object-contain" />
+                </div>
+                <div className="text-sm font-semibold text-white text-center">{sponsor.name}</div>
               </div>
             );
             return (
@@ -89,14 +95,25 @@ export default function Sponsors() {
         
         <div className="text-center">
           <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
-            Your sponsorship helps us purchase robot parts, register for competitions, and fund our outreach initiatives. Join us in inspiring the next generation!
+            Your sponsorship helps us buy robot parts, register for competitions, travel to the 2027 Adventist Robotics Championship, and fund our outreach. Join us in inspiring the next generation!
           </p>
-          <Link 
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-500 text-slate-950 font-bold hover:bg-blue-400 transition-colors"
-          >
-            Become a Sponsor
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={`${BASE_PATH}/Happy_Hawks_Sponsorship_Packet.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-500 text-slate-950 font-bold hover:bg-blue-400 transition-colors"
+            >
+              <Download className="w-5 h-5" />
+              Download Sponsorship Packet
+            </a>
+            <Link 
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/20 text-white font-bold hover:bg-white/5 transition-colors"
+            >
+              Become a Sponsor
+            </Link>
+          </div>
         </div>
       </Section>
 
@@ -158,7 +175,7 @@ export default function Sponsors() {
         
         <div className="mt-16 text-center">
           <a 
-            href="/Happy_Hawks_Sponsorship_Packet.pdf"
+            href={`${BASE_PATH}/Happy_Hawks_Sponsorship_Packet.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/20 text-white hover:bg-white/5 transition-colors"

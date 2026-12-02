@@ -120,6 +120,9 @@ export function Navbar() {
               )}
             </div>
           ))}
+          <Link href="/sponsors" className="text-sm font-bold px-4 py-2 rounded-lg bg-blue-500 text-slate-950 hover:bg-blue-400 transition-colors whitespace-nowrap">
+            Sponsor Us
+          </Link>
         </div>
 
         {/* Mobile Toggle */}

@@ -1,25 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-import { asset } from "@/lib/constants";
-import { ArrowRight, Trophy, Users, Eye, Calendar, Award, MonitorPlay, Clapperboard, Megaphone } from "lucide-react";
+import { asset, BASE_PATH } from "@/lib/constants";
+import { socialStats as socialData, STATS_SOURCE } from "@/lib/socialStats";
+import { ArrowRight, Trophy, Users, Eye, Calendar, Award, MonitorPlay, Clapperboard, Megaphone, Download, Plane } from "lucide-react";
 import { Section } from "@/components/Section";
 import { AnimatedCard } from "@/components/AnimatedCard";
 
 import { HeroCarousel } from "@/components/HeroCarousel";
 
 const stats = [
-  { icon: Trophy, value: "81.25", label: "Offensive Power (OPR)" },
-  { icon: Award, value: "Top 12%", label: "Global Rank (941st)" },
-  { icon: Users, value: "Inspire", label: "Award Winner" },
-  { icon: Eye, value: "4-1-0", label: "Season Record" },
+  { icon: Users, value: "2× Inspire", label: "Award Winner (2025 & 2026)" },
+  { icon: Trophy, value: "81.25", label: "2025–26 OPR" },
+  { icon: Award, value: "Top 12%", label: "2025–26 Global Rank (941st)" },
+  { icon: Eye, value: "4-1-0", label: "2025–26 Qual Record" },
 ];
 
-const socialStats = [
-  { icon: MonitorPlay, value: "1.16K+", label: "YouTube Subscribers" },
-  { icon: Eye, value: "93.6K+", label: "YouTube Views" },
-  { icon: Clapperboard, value: "31.8K+", label: "Views on Top Video" },
-  { icon: Megaphone, value: "112K+", label: "Instagram Reach" },
-];
+const socialIcons = { followers: Megaphone, views: Eye, top: Clapperboard, subs: MonitorPlay };
+const socialStats = socialData.map((s) => ({ ...s, icon: socialIcons[s.key] }));
 
 export default function Home() {
   return (
@@ -47,7 +44,7 @@ export default function Home() {
 
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-[#E2EDFA]/30 text-[#E2EDFA] mb-8 font-medium text-sm">
               <Trophy className="w-4 h-4" />
-              <span>FTC Team #24813 DECODE Season</span>
+              <span>FTC Team #24813 · BIOBUZZ 2026–27 Season</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-br from-white via-slate-200 to-slate-500">
@@ -71,6 +68,12 @@ export default function Home() {
                 className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-white/10 text-white font-bold text-lg hover:bg-slate-800 transition-colors flex items-center justify-center"
               >
                 View Our Portfolio
+              </Link>
+              <Link 
+                href="/sponsors"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 border border-[#E2EDFA]/30 text-[#E2EDFA] font-bold text-lg hover:bg-slate-800 transition-colors flex items-center justify-center"
+              >
+                Sponsor Us
               </Link>
             </div>
           </div>
@@ -106,6 +109,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="text-[11px] leading-snug text-blue-200/70 max-w-3xl mx-auto mt-6">{STATS_SOURCE}</p>
         </div>
       </Section>
 
@@ -143,9 +147,9 @@ export default function Home() {
         <div className="bg-slate-900 rounded-3xl p-1 border border-white/10 overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-0">
             <div className="p-12 flex flex-col justify-center">
-              <h3 className="text-2xl font-bold text-white mb-4">DECODE Season Excellence</h3>
+              <h3 className="text-2xl font-bold text-white mb-4">DECODE Season Excellence (2025–26)</h3>
               <p className="text-slate-400 mb-8 leading-relaxed">
-                Our latest robot features an optimized overhang intake and Limelight RPM regression, leading to an incredible 81.25 OPR and the Inspire Award.
+                Our latest robot features an optimized overhang intake and Limelight RPM regression, leading to an incredible 81.25 OPR, 2nd place out of 21 teams, and our second straight Inspire Award.
               </p>
               <ul className="space-y-4 mb-8">
                 <li className="flex items-center gap-3 text-slate-300">
@@ -174,6 +178,36 @@ export default function Home() {
                 fill 
                 className="object-cover"
               />
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Sponsor CTA */}
+      <Section>
+        <div className="relative overflow-hidden rounded-3xl border border-[#E2EDFA]/20 bg-gradient-to-br from-[#052680]/60 to-slate-900 p-8 md:p-12">
+          <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/60 border border-[#E2EDFA]/30 text-[#E2EDFA] text-xs font-semibold uppercase tracking-wider mb-4">
+                <Plane className="w-3.5 h-3.5" /> April 10–11, 2027 · Apopka, FL
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Help us fly to the 2027 championship.</h2>
+              <p className="text-slate-300 text-lg max-w-2xl">
+                Our 2026–27 goal is $13,100 for the robot, the practice field and the trip to the Adventist Robotics Championship at Forest Lake Academy. Sponsor levels start at $250.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 min-w-[240px]">
+              <a
+                href={`${BASE_PATH}/Happy_Hawks_Sponsorship_Packet.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-4 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Download className="w-5 h-5" /> Sponsorship Packet
+              </a>
+              <Link href="/sponsors" className="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+                Sponsor Levels <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>

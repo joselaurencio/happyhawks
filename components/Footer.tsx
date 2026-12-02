@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Code, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/InstagramIcon";
+import { BASE_PATH } from "@/lib/constants";
 
 export function Footer() {
   const handleYearClick = () => {
@@ -41,6 +42,7 @@ export function Footer() {
               <li><Link href="/robot" className="hover:text-blue-500 transition-colors">Our Robot</Link></li>
               <li><Link href="/outreach" className="hover:text-blue-500 transition-colors">Outreach</Link></li>
               <li><Link href="/sponsors" className="hover:text-blue-500 transition-colors">Sponsors</Link></li>
+              <li><a href={`${BASE_PATH}/Happy_Hawks_Sponsorship_Packet.pdf`} target="_blank" rel="noopener noreferrer" className="text-[#E2EDFA] font-medium hover:text-blue-400 transition-colors">Sponsorship Packet (PDF)</a></li>
             </ul>
           </div>
 
@@ -54,7 +56,7 @@ export function Footer() {
               <li>San Antonio, TX</li>
               <li>Scenic Hills Christian Academy</li>
               <li className="pt-2">
-                <a href="https://www.gofundme.com/f/help-shca-happy-hawks-compete-in-florida?attribution_id=sl%3A1f81f589-f0c7-4d9c-9ad1-8fe1b60b1b1f&lang=en_US" target="_blank" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Support us on GoFundMe</a>
+                <a href="https://www.gofundme.com/f/help-shca-happy-hawks-compete-in-florida?attribution_id=sl%3A1f81f589-f0c7-4d9c-9ad1-8fe1b60b1b1f&lang=en_US" target="_blank" rel="noopener noreferrer" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Or donate on GoFundMe</a>
               </li>
             </ul>
           </div>

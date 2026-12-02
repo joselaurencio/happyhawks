@@ -51,7 +51,7 @@ export default function Contact() {
       <div className="pt-32 pb-16 bg-slate-950 border-b border-white/5">
         <div className="container mx-auto px-6 md:px-12 text-center max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">Get in Touch</h1>
-          <p className="text-xl text-slate-400">Whether you want to sponsor us, join the team, or just say hi—we'd love to hear from you!</p>
+          <p className="text-xl text-slate-400">Whether you want to sponsor us, join the team, or just say hi—we&apos;d love to hear from you!</p>
         </div>
       </div>
 
