@@ -22,7 +22,7 @@ const SEASONS: Record<string, string[]> = {
 
 export function PortfolioPages({ season = "2526" }: { season?: string }) {
   const PAGES = SEASONS[season];
-  const src = (i: number) => (`${BASE_PATH}/portfolio/portfolio-${season}/p${String(i + 1).padStart(2, "0")}.jpg`);
+  const src = (i: number) => (`${BASE_PATH}/portfolio-pages/portfolio-${season}/p${String(i + 1).padStart(2, "0")}.jpg`);
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
