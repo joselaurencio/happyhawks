@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Section } from "@/components/Section";
 import { AnimatedCard } from "@/components/AnimatedCard";
-import { asset } from "@/lib/constants";
+import { BASE_PATH } from "@/lib/constants";
 import { Route, Eye, Workflow, Gauge, Lightbulb, ShieldCheck, Crosshair, Database } from "lucide-react";
 
 const fsm = ["IDLE", "ALIGN", "SPINUP", "LAUNCH"];
@@ -28,11 +28,14 @@ export default function CodePage() {
         <div className="container mx-auto px-6 md:px-12 text-center max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">Code &amp; Control</h1>
           <p className="text-xl text-slate-400">How our software turns sensors into points: pathing, vision and a state machine that holds up under match pressure.</p>
-          <p className="text-[11px] text-slate-500 mt-4">From our 2025–26 DECODE robot.</p>
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-sm text-blue-200">
+            <span className="font-semibold">Last season&apos;s robot:</span> everything on this page is from our 2025–26 DECODE code.
+          </div>
+          <p className="text-[11px] text-slate-500 mt-3">Our 2026–27 BIOBUZZ software is still being built and will be added later in the season.</p>
         </div>
       </div>
 
-      <Section title="Finite State Machine" subtitle="The whole robot runs on states, not a long list of steps">
+      <Section title="Finite State Machine" subtitle="DECODE 2025–26: the whole robot ran on states, not a long list of steps">
         <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
           {fsm.map((st, i) => (
             <div key={st} className="flex items-center gap-3">
@@ -59,7 +62,7 @@ export default function CodePage() {
       <Section darker title="Autonomous Pathing" subtitle="PedroPathing + goBILDA Pinpoint odometry">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10">
-            <Image src={asset("images/site/auto-paths.jpg")} alt="Four autonomous paths drawn on the field" fill className="object-cover" />
+            <Image src={`${BASE_PATH}/site/auto-paths.jpg`} alt="Four autonomous paths drawn on the field" fill className="object-cover" />
           </div>
           <div className="space-y-6">
             <div className="flex gap-4">
@@ -102,7 +105,7 @@ export default function CodePage() {
         </div>
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div className="relative aspect-[436/280] rounded-3xl overflow-hidden border border-white/10">
-            <Image src={asset("images/site/led-lock.jpg")} alt="Robot LED glowing green when locked on the goal" fill className="object-cover" />
+            <Image src={`${BASE_PATH}/site/led-lock.jpg`} alt="Robot LED glowing green when locked on the goal" fill className="object-cover" />
           </div>
           <div>
             <h3 className="text-2xl font-bold text-white mb-3">What testing taught us</h3>
@@ -123,7 +126,7 @@ export default function CodePage() {
         </div>
       </Section>
 
-      <Section title="Software Milestones">
+      <Section title="DECODE Software Milestones">
         <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-white/10">
           <table className="w-full text-sm">
             <thead className="bg-slate-950 text-slate-300">

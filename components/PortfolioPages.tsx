@@ -2,18 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { asset } from "@/lib/constants";
+import { BASE_PATH } from "@/lib/constants";
 
-const PAGES = [
+const SEASONS: Record<string, string[]> = {
+  "2526": [
   "Cover", "Team Members & Roles", "Team Members & Roles", "Team Overview & Vision",
   "Outreach & Marketing", "Outreach & Engagement", "Mentors", "Engineering Design Process",
   "Intake Development", "Shooter Development", "General Optimization", "Motion Control & Pathing",
   "Sensors & Vision", "Shooter System", "Architecture & Teleop", "Closing & Connect",
-];
+  ],
+  "2425": [
+    "Cover", "Team Members & Roles", "Outreach & Community", "Business & Marketing",
+    "Team History & Achievements", "Robot Design", "Claw Design Evolution", "Intake Design Evolution",
+    "Intake Design Evolution", "Robot Design", "Software & Programming", "Software & Programming",
+    "Software & Programming", "CAD Images", "Lessons Learned", "Future Vision & Expansion",
+  ],
+};
 
-const src = (i: number) => asset(`images/portfolio-2526/p${String(i + 1).padStart(2, "0")}.jpg`);
 
-export function PortfolioPages() {
+export function PortfolioPages({ season = "2526" }: { season?: string }) {
+  const PAGES = SEASONS[season];
+  const src = (i: number) => (`${BASE_PATH}/portfolio/portfolio-${season}/p${String(i + 1).padStart(2, "0")}.jpg`);
   const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
@@ -25,7 +34,7 @@ export function PortfolioPages() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, PAGES.length]);
 
   return (
     <>

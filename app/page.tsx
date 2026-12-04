@@ -95,18 +95,21 @@ export default function Home() {
 
       {/* Robot Reveal */}
       <Section title="Meet the Robot" subtitle="A look at our BIOBUZZ robot design">
-        <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/10 bg-slate-950">
-          <video
-            src={asset("videos/robot-reveal.mp4")}
-            poster={asset("videos/robot-reveal-poster.jpg")}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-auto block"
-          />
+        <div className="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+          <div>
+            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/10 bg-slate-950">
+              <video src={`${BASE_PATH}/videos/robot-reveal.mp4`} poster={`${BASE_PATH}/videos/robot-reveal-poster.jpg`} autoPlay muted loop playsInline className="w-full h-auto block" />
+            </div>
+            <p className="text-center text-[11px] text-slate-500 mt-2">Blender render</p>
+          </div>
+          <div>
+            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/10 bg-slate-950">
+              <video src={`${BASE_PATH}/videos/robot-higgsfield.mp4`} poster={`${BASE_PATH}/videos/robot-higgsfield-poster.jpg`} autoPlay muted loop playsInline className="w-full h-auto block" />
+            </div>
+            <p className="text-center text-[11px] text-slate-500 mt-2">Higgsfield AI animation</p>
+          </div>
         </div>
-        <p className="text-center text-[11px] text-slate-500 mt-3">Animated render of our CAD model.</p>
+        <p className="text-center text-[11px] text-slate-500 mt-4">Both are animations of our CAD model.</p>
       </Section>
 
       {/* Social Impact Stats */}

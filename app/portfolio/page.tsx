@@ -24,7 +24,11 @@ export default function PortfolioPage() {
         <PortfolioPages />
       </Section>
 
-      <Section darker title="Full PDFs" subtitle="Download or view every season">
+      <Section darker title="2024–25 INTO THE DEEP Portfolio" subtitle="Our first full portfolio, tap any page to read it">
+        <PortfolioPages season="2425" />
+      </Section>
+
+      <Section title="Full PDFs" subtitle="Download or view every season">
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Sidebar: Library of Portfolios */}
           <div className="lg:col-span-1 space-y-4">

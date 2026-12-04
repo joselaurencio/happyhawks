@@ -7,7 +7,7 @@ const outreachEvents = [
   {
     title: "FTC Scrimmage Host",
     icon: Users2,
-    desc: "We hosted the first FTC Adventist Robotics Scrimmage, managing logistics, match schedules, and providing teams with valuable practice and competition experience.",
+    desc: "We hosted the first Adventist Robotics League FTC scrimmage in Texas, managing logistics, match schedules, and providing teams with valuable practice and competition experience.",
     stats: "First in our district"
   },
   {
