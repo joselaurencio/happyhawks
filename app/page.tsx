@@ -93,6 +93,22 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* Robot Reveal */}
+      <Section title="Meet the Robot" subtitle="A look at our BIOBUZZ robot design">
+        <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/10 bg-slate-950">
+          <video
+            src={asset("videos/robot-reveal.mp4")}
+            poster={asset("videos/robot-reveal-poster.jpg")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-auto block"
+          />
+        </div>
+        <p className="text-center text-[11px] text-slate-500 mt-3">Animated render of our CAD model.</p>
+      </Section>
+
       {/* Social Impact Stats */}
       <Section title="Sharing STEM With the World" subtitle="Our online community keeps growing">
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-8 md:p-12 text-center border border-white/10">
@@ -126,17 +142,25 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-slate-800 rounded-2xl p-6 aspect-square flex flex-col justify-end">
-              <div className="font-bold text-white text-xl">Innovation</div>
+            <div className="relative rounded-2xl aspect-square overflow-hidden flex flex-col justify-end p-6">
+              <Image src={asset("images/gallery/img_9498_55210224254_o.jpg")} alt="Innovation" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+              <div className="relative font-bold text-white text-xl">Innovation</div>
             </div>
-            <div className="bg-blue-500 rounded-2xl p-6 aspect-square flex flex-col justify-end translate-y-8">
-              <div className="font-bold text-slate-950 text-xl">Leadership</div>
+            <div className="relative rounded-2xl aspect-square overflow-hidden flex flex-col justify-end p-6 translate-y-8">
+              <Image src={asset("images/gallery/img_0244_55210219559_o.jpg")} alt="Leadership" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+              <div className="relative font-bold text-white text-xl">Leadership</div>
             </div>
-            <div className="bg-blue-500 rounded-2xl p-6 aspect-square flex flex-col justify-end">
-              <div className="font-bold text-white text-xl">Outreach</div>
+            <div className="relative rounded-2xl aspect-square overflow-hidden flex flex-col justify-end p-6">
+              <Image src={asset("images/gallery/55208981042_35dc2c11ee_o.jpg")} alt="Outreach" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+              <div className="relative font-bold text-white text-xl">Outreach</div>
             </div>
-            <div className="bg-slate-700 rounded-2xl p-6 aspect-square flex flex-col justify-end translate-y-8">
-              <div className="font-bold text-white text-xl">Collaboration</div>
+            <div className="relative rounded-2xl aspect-square overflow-hidden flex flex-col justify-end p-6 translate-y-8">
+              <Image src={asset("images/gallery/img_0359_55209079672_o.jpg")} alt="Collaboration" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+              <div className="relative font-bold text-white text-xl">Collaboration</div>
             </div>
           </div>
         </div>

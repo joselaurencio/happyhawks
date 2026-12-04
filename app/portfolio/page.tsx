@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section";
 import { BookOpen } from "lucide-react";
 import { asset } from "@/lib/constants";
+import { PortfolioPages } from "@/components/PortfolioPages";
 
 const portfolios = [
   { file: "Happy_Hawks_Portfolio_25_26.pdf" },
@@ -19,7 +20,11 @@ export default function PortfolioPage() {
         </div>
       </div>
 
-      <Section>
+      <Section title="2025–26 DECODE Portfolio" subtitle="Tap any page to read it full screen">
+        <PortfolioPages />
+      </Section>
+
+      <Section darker title="Full PDFs" subtitle="Download or view every season">
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Sidebar: Library of Portfolios */}
           <div className="lg:col-span-1 space-y-4">

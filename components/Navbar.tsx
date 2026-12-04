@@ -21,6 +21,7 @@ const navItems = [
     name: "Engineering", 
     children: [
       { name: "The Robot", href: "/robot" },
+      { name: "Code & Control", href: "/code" },
       { name: "Performance", href: "/performance" },
       { name: "Portfolio", href: "/portfolio" }
     ]

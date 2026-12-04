@@ -30,6 +30,13 @@ const mentors = [
   { name: "Everardo Sifuentes", role: "Programming Mentor" },
 ];
 
+const subteams = [
+  { name: "Programming", img: "img_0409_55210219824_o.jpg", owns: "Autonomous paths, vision alignment, the state machine and driver controls.", roles: ["Programming"] },
+  { name: "Build & Design", img: "img_0309_55209989221_o.jpg", owns: "CAD, prototyping, 3D printing and keeping the robot match-ready.", roles: ["Building", "Builder", "Driving & Building"] },
+  { name: "Drive Team", img: "img_0359_55209079672_o.jpg", owns: "Match strategy, driver practice and scouting alliance partners.", roles: ["Driver", "Driving & Building"] },
+  { name: "Business & Outreach", img: "img_0439_55209978216_o.jpg", owns: "Sponsors, fundraising, social media, outreach events and the portfolio.", roles: ["Business"] },
+];
+
 export default function About() {
   return (
     <>
@@ -71,6 +78,31 @@ export default function About() {
 
       <Section darker title="Meet the Team" subtitle="The student leaders driving our success">
         <TeamGrid members={teamMembers} />
+      </Section>
+
+      <Section title="How We're Organized" subtitle="Every subteam owns a piece of the season">
+        <div className="grid md:grid-cols-2 gap-6">
+          {subteams.map((t) => {
+            const people = teamMembers.filter((m) => t.roles.includes(m.role)).map((m) => m.name);
+            return (
+              <div key={t.name} className="group bg-slate-950 rounded-3xl border border-white/10 overflow-hidden hover:border-blue-500/50 transition-colors">
+                <div className="relative h-52">
+                  <Image src={asset(`images/gallery/${t.img}`)} alt={t.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />
+                  <h3 className="absolute bottom-4 left-6 text-2xl font-bold text-white">{t.name}</h3>
+                </div>
+                <div className="p-6">
+                  <p className="text-slate-300 mb-4">{t.owns}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {people.map((n) => (
+                      <span key={n} className="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-medium">{n}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </Section>
 
       <Section darker title="Alumni Hall of Fame" subtitle="Legends who helped build the nest">

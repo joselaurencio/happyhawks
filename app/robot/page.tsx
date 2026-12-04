@@ -101,20 +101,29 @@ export default function Robot() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-slate-900 rounded-2xl p-6 text-center border border-white/5">
+          <div className="bg-slate-900 rounded-2xl text-center border border-white/5 overflow-hidden">
+            <div className="relative h-44"><Image src={asset("images/gallery/img_9498_55210224254_o.jpg")} alt="Design (CAD)" fill className="object-cover" /></div>
+            <div className="p-6">
             <PenTool className="w-8 h-8 text-blue-500 mx-auto mb-4" />
             <h4 className="font-bold text-white mb-2">1. Design (CAD)</h4>
             <p className="text-slate-400 text-sm">Every part is designed and assembled in Onshape before physical manufacturing begins.</p>
+            </div>
           </div>
-          <div className="bg-slate-900 rounded-2xl p-6 text-center border border-white/5">
+          <div className="bg-slate-900 rounded-2xl text-center border border-white/5 overflow-hidden">
+            <div className="relative h-44"><Image src={asset("images/gallery/img_0309_55209989221_o.jpg")} alt="Prototyping" fill className="object-cover" /></div>
+            <div className="p-6">
             <Settings className="w-8 h-8 text-blue-500 mx-auto mb-4" />
             <h4 className="font-bold text-white mb-2">2. Prototyping</h4>
-            <p className="text-slate-400 text-sm">We use 3D printing and laser cutting to quickly iterate on geometries and geometries.</p>
+            <p className="text-slate-400 text-sm">We use 3D printing and laser cutting to quickly iterate on shapes and fits.</p>
+            </div>
           </div>
-          <div className="bg-slate-900 rounded-2xl p-6 text-center border border-white/5">
+          <div className="bg-slate-900 rounded-2xl text-center border border-white/5 overflow-hidden">
+            <div className="relative h-44"><Image src={asset("images/gallery/img_0348_55210134608_o.jpg")} alt="Testing & Code" fill className="object-cover" /></div>
+            <div className="p-6">
             <Cpu className="w-8 h-8 text-blue-500 mx-auto mb-4" />
             <h4 className="font-bold text-white mb-2">3. Testing & Code</h4>
             <p className="text-slate-400 text-sm">Rigorous field testing to tune PIDF controllers and refine autonomous paths.</p>
+            </div>
           </div>
         </div>
       </Section>
